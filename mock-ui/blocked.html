@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Omni-Chain Intent Agent · Risk Gate</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Manrope:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <div class="shell">
+      <div class="topbar">
+        <div class="brand">
+          <div class="brand-mark">O</div>
+          <div>
+            <h1>Omni-Chain Intent Agent</h1>
+            <p>Risk-aware user experience when execution cannot proceed</p>
+          </div>
+        </div>
+        <div class="nav-links">
+          <a href="./index.html">Intent Input</a>
+          <a href="./review.html">Route Review</a>
+          <a href="./execute.html">Execution</a>
+          <a class="active" href="./blocked.html">Risk Gate</a>
+        </div>
+      </div>
+
+      <div class="page">
+        <div class="warning-hero">
+          <span class="eyebrow">Execution Block / Policy Bound</span>
+          <h2>规划可以继续，但真实执行被风险闸门拦住。</h2>
+          <p>
+            最新 OKX API 规则下，private wallet 提币不应在自动执行阶段继续推进。系统不会把这个限制藏进失败日志，而是前置、明确、可解释地告诉用户为什么现在只能停在 preview。
+          </p>
+          <div class="warning-box">
+            <strong>Blocked Reason</strong>
+            <p>
+              `PRIVATE_WALLET_API_WITHDRAWAL_UNSUPPORTED`<br />
+              当前目标钱包类型是 Phantom / private wallet。计划仍可展示候选路径，但执行阶段必须阻断，并建议改为受支持的托管/白名单地址路径。
+            </p>
+          </div>
+        </div>
+
+        <div class="stack">
+          <div class="panel">
+            <h3>What The User Sees</h3>
+            <div class="timeline">
+              <div class="timeline-item">
+                <span class="status done">1 · planned</span>
+                <strong>Route options remain visible</strong>
+                <p>用户依然能看到报价、手续费、净到账和 ETA，这有助于产品保持“意图引擎”的可解释性。</p>
+              </div>
+              <div class="timeline-item">
+                <span class="status warn">2 · blocked</span>
+                <strong>Execution button disabled</strong>
+                <p>按钮被替换成风险提示与替代建议，而不是让用户在真实执行后撞神秘错误码。</p>
+              </div>
+              <div class="timeline-item">
+                <span class="status live">3 · next step</span>
+                <strong>Supported alternatives proposed</strong>
+                <p>建议改用受支持的白名单地址、托管地址，或仅保留“最优路径预览”能力用于辅助决策。</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="panel">
+            <h3>Fallback Options</h3>
+            <div class="risk-list">
+              <div class="risk-item">
+                <div>
+                  <strong>Option A · Custodial address path</strong>
+                  <div class="subtle">继续自动化，但目标地址改成 OKX 支持的托管或白名单路径。</div>
+                </div>
+              </div>
+              <div class="risk-item">
+                <div>
+                  <strong>Option B · Preview-only assistant</strong>
+                  <div class="subtle">保留路径规划和成本比较，用户手动完成最后一步提现。</div>
+                </div>
+              </div>
+              <div class="risk-item">
+                <div>
+                  <strong>Option C · Hybrid operation mode</strong>
+                  <div class="subtle">交易和账户划转自动化，最终提币由用户确认并在受支持场景下执行。</div>
+                </div>
+              </div>
+            </div>
+            <div class="action-row">
+              <a class="btn secondary" href="./index.html">Back to Input</a>
+              <a class="btn primary" href="./review.html">Return to Preview</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </body>
+  </html>

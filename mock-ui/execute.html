@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Omni-Chain Intent Agent · Execution</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Manrope:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <div class="shell">
+      <div class="topbar">
+        <div class="brand">
+          <div class="brand-mark">O</div>
+          <div>
+            <h1>Omni-Chain Intent Agent</h1>
+            <p>Step-by-step orchestration timeline</p>
+          </div>
+        </div>
+        <div class="nav-links">
+          <a href="./index.html">Intent Input</a>
+          <a href="./review.html">Route Review</a>
+          <a class="active" href="./execute.html">Execution</a>
+          <a href="./blocked.html">Risk Gate</a>
+        </div>
+      </div>
+
+      <div class="page">
+        <div class="stack">
+          <div class="execution-pill">
+            <span class="mini-label">Live Session</span>
+            <strong>Executing recommended route</strong>
+            <div class="subtle">session_42fd9e7c · selected plan = ATK_SPOT / solana</div>
+          </div>
+
+          <div class="timeline">
+            <div class="timeline-item">
+              <div class="timeline-line">
+                <strong>Step 1 · Funding → Trading</strong>
+                <span class="status done">completed</span>
+              </div>
+              <p>1.00000000 BTC moved from funding account to trading account. Transfer reference `tr_7741283` recorded for audit replay.</p>
+            </div>
+
+            <div class="timeline-item">
+              <div class="timeline-line">
+                <strong>Step 2 · ATK Spot Fill</strong>
+                <span class="status done">completed</span>
+              </div>
+              <p>Market order submitted on `BTC-SOL`. Filled average price locked inside drift threshold. Order reference `ord_928311` attached to session timeline.</p>
+            </div>
+
+            <div class="timeline-item">
+              <div class="timeline-line">
+                <strong>Step 3 · Trading → Funding</strong>
+                <span class="status done">completed</span>
+              </div>
+              <p>4,184.13 SOL transferred back to funding account to satisfy OKX withdrawal path requirements.</p>
+            </div>
+
+            <div class="timeline-item">
+              <div class="timeline-line">
+                <strong>Step 4 · Solana Withdrawal</strong>
+                <span class="status live">pending finality</span>
+              </div>
+              <p>Withdrawal request `wd_908214` accepted by venue. System is polling status and will surface venue state + tx hash once available.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="stack">
+          <div class="panel">
+            <h3>Outcome Snapshot</h3>
+            <div class="metric-row">
+              <div class="metric">
+                <span>Filled</span>
+                <strong>4,184.13</strong>
+              </div>
+              <div class="metric">
+                <span>Withdraw Fee</span>
+                <strong>0.91 SOL</strong>
+              </div>
+              <div class="metric">
+                <span>Projected Arrival</span>
+                <strong>4,183.22 SOL</strong>
+              </div>
+            </div>
+            <div class="meta-list">
+              <div class="meta-row">
+                <span>Current Venue State</span>
+                <code>awaiting network dispatch</code>
+              </div>
+              <div class="meta-row">
+                <span>Status Polling</span>
+                <code>every 8 seconds</code>
+              </div>
+              <div class="meta-row">
+                <span>User Surface</span>
+                <code>timeline + inbox notification</code>
+              </div>
+            </div>
+          </div>
+
+          <div class="panel">
+            <h3>Why This Matters</h3>
+            <div class="risk-list">
+              <div class="risk-item">
+                <div>
+                  <strong>Every atomic step is user-visible</strong>
+                  <div class="subtle">No hidden internal transfers or opaque withdrawal states.</div>
+                </div>
+              </div>
+              <div class="risk-item">
+                <div>
+                  <strong>Failure can stop safely mid-flight</strong>
+                  <div class="subtle">The session can surface remaining balances and next-step suggestions if any step fails.</div>
+                </div>
+              </div>
+              <div class="risk-item">
+                <div>
+                  <strong>Better than tab-hopping</strong>
+                  <div class="subtle">The user sees intent-level progress, not four different OKX screens.</div>
+                </div>
+              </div>
+            </div>
+            <div class="action-row">
+              <a class="btn secondary" href="./review.html">Back to Review</a>
+              <a class="btn primary" href="./blocked.html">Show Blocked Flow</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </body>
+  </html>

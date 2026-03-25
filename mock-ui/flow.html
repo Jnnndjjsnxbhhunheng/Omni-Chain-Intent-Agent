@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Omni-Chain Intent Agent · 关键流程</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <div class="frame">
+      <header class="topbar">
+        <div class="brand">
+          <div class="brand-mark">O</div>
+          <div class="brand-copy">
+            <h1>Omni-Chain Intent Agent</h1>
+            <p>关键流程一屏展示</p>
+          </div>
+        </div>
+        <nav class="tabs">
+          <a href="./index.html">首页</a>
+          <a class="active" href="./flow.html">关键流程</a>
+        </nav>
+      </header>
+
+      <main class="screen flow-screen">
+        <section class="flow-header">
+          <div>
+            <span class="eyebrow">演示场景</span>
+            <h2>从一句目标，到一条可执行、可解释、可追踪的跨链路线。</h2>
+          </div>
+          <div class="flow-intent">
+            <span class="kicker">用户输入</span>
+            <strong>把我的 1 BTC 换成最划算的 SOL 并转到 Phantom 钱包</strong>
+          </div>
+        </section>
+
+        <section class="flow-grid">
+          <article class="card stage">
+            <div class="stage-head">
+              <span class="stage-index">01</span>
+              <div>
+                <h3>意图解析</h3>
+                <p>自动识别资产、数量、钱包类型和优化目标。</p>
+              </div>
+            </div>
+            <div class="stage-body">
+              <div class="stage-row"><span>源资产</span><strong>BTC · 1.00000000</strong></div>
+              <div class="stage-row"><span>目标资产</span><strong>SOL</strong></div>
+              <div class="stage-row"><span>钱包类型</span><strong>Phantom</strong></div>
+              <div class="stage-row"><span>用户目标</span><strong>净到账优先</strong></div>
+            </div>
+          </article>
+
+          <article class="card stage">
+            <div class="stage-head">
+              <span class="stage-index">02</span>
+              <div>
+                <h3>路径比较</h3>
+                <p>并行比较 ATK Spot 与 OKX Convert 两条路线。</p>
+              </div>
+            </div>
+            <div class="compare-grid">
+              <div class="compare-card primary">
+                <span>推荐方案</span>
+                <strong>ATK Spot</strong>
+                <p>预计到账 4,183.22 SOL</p>
+                <p>总成本 0.91 SOL</p>
+              </div>
+              <div class="compare-card">
+                <span>备选方案</span>
+                <strong>OKX Convert</strong>
+                <p>预计到账 4,176.84 SOL</p>
+                <p>更快，但略贵</p>
+              </div>
+            </div>
+          </article>
+
+          <article class="card stage">
+            <div class="stage-head">
+              <span class="stage-index">03</span>
+              <div>
+                <h3>原子执行</h3>
+                <p>执行链路拆成可追踪的步骤，而不是黑箱自动化。</p>
+              </div>
+            </div>
+            <div class="timeline-compact">
+              <div><strong>资金账户 → 交易账户</strong><span>已完成</span></div>
+              <div><strong>Spot 成交</strong><span>已完成</span></div>
+              <div><strong>交易账户 → 资金账户</strong><span>已完成</span></div>
+              <div><strong>Solana 提币状态轮询</strong><span>进行中</span></div>
+            </div>
+          </article>
+
+          <article class="card stage warning">
+            <div class="stage-head">
+              <span class="stage-index">04</span>
+              <div>
+                <h3>风险闸门</h3>
+                <p>平台限制、白名单和价格漂移会在执行前被明确提示。</p>
+              </div>
+            </div>
+            <div class="warning-note">
+              <strong>平台规则提醒</strong>
+              <p>若当前 API 不支持直接提到私有钱包，系统会保留方案预览能力，但阻断自动执行，并给出替代建议。</p>
+            </div>
+            <div class="risk-badge">可改用托管地址 / 白名单地址 / 仅预览模式</div>
+          </article>
+        </section>
+      </main>
+    </div>
+  </body>
+  </html>

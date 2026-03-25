@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Omni-Chain Intent Agent · 首页演示</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <div class="frame">
+      <header class="topbar">
+        <div class="brand">
+          <div class="brand-mark">O</div>
+          <div class="brand-copy">
+            <h1>Omni-Chain Intent Agent</h1>
+            <p>基于 OKX 的 CEX 驱动全链意图调度员</p>
+          </div>
+        </div>
+        <nav class="tabs">
+          <a class="active" href="./index.html">首页</a>
+          <a href="./flow.html">关键流程</a>
+        </nav>
+      </header>
+
+      <main class="screen home-screen">
+        <section class="hero">
+          <div class="hero-main">
+            <span class="eyebrow">用户说结果，系统负责编排执行</span>
+            <h2>把复杂的跨链操作，压缩成一句自然语言意图。</h2>
+            <p>
+              用户输入“把我的 1 BTC 换成最划算的 SOL 并转到 Phantom 钱包”，系统会自动完成意图解析、Spot 与 Convert 比较、提现链路筛选、成本测算和执行预览。
+            </p>
+            <div class="hero-actions">
+              <span class="chip strong">默认模式：先预览再确认</span>
+              <span class="chip">能力边界：ATK + OKX 原生 Asset / Convert</span>
+            </div>
+          </div>
+
+          <div class="hero-side card accent">
+            <span class="kicker">核心价值</span>
+            <div class="big-number">1</div>
+            <strong>个 OKX 账户，完成跨资产、跨网络、跨步骤的自动编排</strong>
+            <p>不需要反复切换交易、资金、提现页面，也不用手动对比路线与手续费。</p>
+          </div>
+        </section>
+
+        <section class="home-grid">
+          <article class="card">
+            <span class="kicker">输入方式</span>
+            <h3>自然语言意图</h3>
+            <p>只表达目标，不需要自己拆成“先兑换、再划转、再提现”的命令。</p>
+            <div class="quote-box">
+              <strong>示例</strong>
+              <p>“把我的 5000 USDT 换成 ETH 并提到 Base 地址，手续费尽量低。”</p>
+            </div>
+          </article>
+
+          <article class="card">
+            <span class="kicker">决策逻辑</span>
+            <h3>先比净到账，再看成本与速度</h3>
+            <p>不是只盯成交价，而是把交易成本、提币成本、步骤复杂度和预计耗时一起纳入排序。</p>
+            <div class="metric-list">
+              <div><strong>净到账</strong><span>核心排序依据</span></div>
+              <div><strong>总成本</strong><span>交易费 + 提币费</span></div>
+              <div><strong>耗时</strong><span>链路复杂度 + 网络速度</span></div>
+            </div>
+          </article>
+
+          <article class="card">
+            <span class="kicker">原子执行</span>
+            <h3>每一步都清晰可见</h3>
+            <p>资金账户、交易账户、Spot / Convert 成交、提币状态全部会出现在执行时间线上。</p>
+            <div class="mini-flow">
+              <span>资金账户</span>
+              <b></b>
+              <span>交易账户</span>
+              <b></b>
+              <span>成交</span>
+              <b></b>
+              <span>提币</span>
+            </div>
+          </article>
+
+          <article class="card warning">
+            <span class="kicker">风险控制</span>
+            <h3>该拦就拦，该解释就解释</h3>
+            <p>白名单、价格漂移、平台 API 限制都会直接前置暴露，避免用户在真实执行时碰到黑箱失败。</p>
+            <div class="risk-badge">PRIVATE_WALLET_API_WITHDRAWAL_UNSUPPORTED</div>
+          </article>
+        </section>
+
+      </main>
+    </div>
+  </body>
+  </html>
